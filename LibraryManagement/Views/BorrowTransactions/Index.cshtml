@@ -1,0 +1,54 @@
+﻿@model IEnumerable<LibraryManagement.Models.BorrowTransactions>;
+
+@{
+	ViewData["Title"] = "Borrow Transaction";
+}
+
+<div class="row">
+	<div class="col-md-6">
+		<h2>Borrow Transactions</h2>
+	</div>
+
+	<div class="col-md-6">
+		<a asp-action="Create" class="btn btn-primary float-end">Issue Book</a>
+	</div>
+
+	<div class="col-md-12 mt-3">
+		<table class="table table-responsive">
+			<tbody>
+				<tr>
+					<th>S.No</th>
+					<th>@Html.DisplayNameFor(model => model.Member.Name)</th>
+					<th>@Html.DisplayNameFor(model => model.Book.Title)</th>
+					<th>@Html.DisplayNameFor(model => model.BorrowDate)</th>
+					<th>@Html.DisplayNameFor(model => model.DueDate)</th>
+					<th>@Html.DisplayNameFor(model => model.ReturnDate)</th>
+					<th>@Html.DisplayNameFor(model => model.FineAmount)</th>
+					<th></th>
+				</tr>
+			</tbody>
+			<tbody>
+				@{
+					var index = 1;
+				}
+				@foreach (var borrow in Model)
+				{
+					<tr>
+						<td>@index</td>
+						<td>@Html.DisplayFor(model => borrow.Member.Name)</td>
+						<td>@Html.DisplayFor(model => borrow.Book.Title)</td>
+						<td>@Html.DisplayFor(model => borrow.BorrowDate)</td>
+						<td>@Html.DisplayFor(model => borrow.DueDate)</td>
+						<td>@Html.DisplayFor(model => borrow.ReturnDate)</td>
+						<td>@Html.DisplayFor(model => borrow.FineAmount)</td>
+						<td>
+							<a asp-action="Create" asp-route-id="@borrow.Id"> Edit</a> 
+						</td>
+					</tr>
+
+					index += 1;
+				}
+			</tbody>
+		</table>
+	</div>
+</div>

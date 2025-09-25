@@ -1,0 +1,94 @@
+﻿@model LibraryManagement.Models.Dashboard;
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid py-4">
+    <h1 class="mb-4 text-center fw-bold">📊 Library Dashboard</h1>
+    <div class="row g-4">
+
+        <!-- Total Members -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">👥 Total Members</h5>
+                    <h2 class="fw-bold">@Model.TotalMembers</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Books -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">📚 Total Books</h5>
+                    <h2 class="fw-bold">@Model.TotalBooks</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Borrowed Books -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center bg-warning text-dark">
+                <div class="card-body">
+                    <h5 class="card-title">📖 Borrowed Books</h5>
+                    <h2 class="fw-bold">@Model.BorrowedBooks</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overdue Books -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title">⏰ Overdue Books</h5>
+                    <h2 class="fw-bold">@Model.OverDueBooks</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Fine -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center bg-dark text-white">
+                <div class="card-body">
+                    <h5 class="card-title">💰 Total Fine</h5>
+                    <h2 class="fw-bold">@Model.TotalFine</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">📝 Paid Fine</h5>
+                    <h2 class="fw-bold">@Model.PaidFine</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Fine -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0 rounded-4 text-center bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">📝 Pending Fine</h5>
+                    <h2 class="fw-bold">@Model.DueFine</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+        }
+
+    h1 {
+        letter-spacing: 1px;
+    }
+</style>

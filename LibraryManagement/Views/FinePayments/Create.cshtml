@@ -1,0 +1,98 @@
+﻿@model LibraryManagement.Models.FinePayments;
+
+@{
+	ViewData["Title"] = Model.Id == 0 ? "Record Payment" : "Update Payment";
+	var actionText = Model.Id == 0 ? "Save" : "Update";
+}
+
+<form asp-action="Create">
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<div class="row">
+		<div class="col-md-8 mx-auto">
+			<div class="row">
+				<div class="col-md-12 mb-3">
+					<label>Member</label>
+					<select class="form-control" asp-for="MemberId" asp-items="ViewBag.MemberId" onchange="getAmount(this)">
+						<option selected disabled readonly> --Select Member--</option>
+					</select>
+					<span asp-validation-for="MemberId" class="text-danger"></span>
+					<input asp-for="Id" type="hidden" />
+				</div>
+				<div class="col-md-6 mb-3">
+					<label>Total Fine Amount</label>
+					<input class="form-control" asp-for="TotalFine" id="TotalFine" disabled />
+				</div>
+				<div class="col-md-6 mb-3">
+					<label>Total Fine Paid</label>
+					<input class="form-control" asp-for="TotalPaid" id="TotalPaid" disabled />
+				</div>
+
+				<div class="col-md-6 mb-2">
+					<label>Paid Date</label>
+					<input class="form-control" type="date" asp-for="PaidDate" id="PaidDate" />
+					<span asp-validation-for="PaidDate" class="text-danger"></span>
+				</div>
+				
+				<div class="col-md-6 mb-2">
+					<label>Pay Fine</label>
+					<input class="form-control" asp-for="PaidAmount" id="PaidAmount" type="number" oninput="checkamount(this)"/>
+					<span asp-validation-for="PaidAmount" class="text-danger"></span>
+				</div>
+
+				<div class="col-md-12">
+					<button type="submit" value="Create" class="btn btn-primary" id="create">@actionText</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</form>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+
+	<script>
+		function getAmount(d){
+			var memberid = d.value;
+			$.ajax({
+				url:'@Url.Action("GetAmounts", "FinePayments")',
+				type : 'GET',
+				data : {memberId:memberid},
+				success:function(data){
+							$("#TotalFine").val(data.totalFine);
+							$("#TotalPaid").val(data.totalPaid);
+								 var due = data.totalFine - data.totalPaid;
+								$("#PaidAmount").attr("max", due);
+
+								if(data.totalFine == data.totalPaid){
+									document.getElementById("create").disabled = true;
+									document.getElementById("PaidAmount").disabled = true;
+									document.getElementById("PaidDate").disabled = true;
+								}
+				},error: function(){
+					alert("Could not find service details.")
+				}
+			});
+		}
+
+
+
+	</script>
+
+	<script>
+		function checkamount(d){
+			var payingamount = d.value;
+
+			var TotalFine = parseFloat(document.getElementById("TotalFine").value) || 0;
+			var TotalPaid = parseFloat(document.getElementById("TotalPaid").value) || 0;
+
+			var due = TotalFine - TotalPaid;
+
+			if(payingamount > due){
+				alert("Oops, not allowed!");
+				d.value = due; // reset to max allowed
+			}
+		}
+	</script>
+}

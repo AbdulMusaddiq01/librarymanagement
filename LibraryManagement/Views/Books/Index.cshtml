@@ -1,0 +1,72 @@
+﻿@model IEnumerable<LibraryManagement.Models.Books>;
+
+@{
+	ViewData["Title"] = "Books";
+}
+
+<div class="row">
+	<div class="col-md-6">
+		<h2>Books</h2>
+	</div>
+	<div class="col-md-6 text-end">
+		<a asp-action="Create" class="btn btn-primary">Add</a>
+	</div>
+
+	<div class="col-md-12">
+		<table class="table table-responsive">
+			<thead>
+				<tr>
+					<th>#</th>
+					<th>@Html.DisplayNameFor(model => model.Title)</th>
+					<th>@Html.DisplayNameFor(model => model.Author)</th>
+					<th>@Html.DisplayNameFor(model => model.Category)</th>
+					<th>@Html.DisplayNameFor(model => model.TotalCopies)</th>
+					<th>@Html.DisplayNameFor(model => model.AvailableCopies)</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				@{
+					var index = 1;
+				}
+				@foreach (var book in Model)
+				{
+					<tr>
+						<td>@index</td>
+						<td>@Html.DisplayFor(model => book.Title)</td>
+						<td>@Html.DisplayFor(model => book.Author)</td>
+						<td>@Html.DisplayFor(model => book.Category)</td>
+						<td>@Html.DisplayFor(model => book.TotalCopies)</td>
+						<td>@Html.DisplayFor(model => book.AvailableCopies)</td>
+						<td>
+							<a asp-action="Create" asp-route-id="@book.Id">Edit</a> |
+							@* <a asp-action="Details" asp-route-id="@book.Id">Details</a> | *@
+							<a onclick="DeleteBook(@book.Id)" type="button" class="text-danger">Delete</a> 
+						</td>
+					</tr>
+					index += 1; 
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+@section scripts{
+	<script>
+		function DeleteBook(id){
+			Swal.fire({
+				title: 'Are you sure?',
+				text: "This action cannot be undone!",
+				icon: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes, delete it!',
+				cancelButtonText: 'Cancel'
+			}).then((result) => {
+				if (result.isConfirmed) {
+					let url = '@Url.Action("Delete","Books")' + '?id='+id
+					window.location.href = url; 
+				}
+			})
+		}
+	</script>
+}

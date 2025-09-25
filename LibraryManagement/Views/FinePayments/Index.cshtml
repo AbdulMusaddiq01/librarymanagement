@@ -1,0 +1,46 @@
+﻿@model IEnumerable<LibraryManagement.Models.FinePayments>;
+
+@{
+	ViewData["Title"] = "Fine Payments";
+}
+
+<div class="row">
+	<div class="col-md-6">
+		<h2>Fine Payments</h2>
+	</div>
+	<div class="col-md-6">
+		<a class="btn btn-primary float-end" asp-action="Create">Create</a>
+	</div>
+
+	<div class="col-md-12 mt-3">
+		<table class="table table-responsive">
+			<thead class="table-dark">
+				<tr>
+					<th>S.No</th>
+					<th>@Html.DisplayNameFor(model => model.Member)</th>
+					<th>@Html.DisplayNameFor(model => model.PaidAmount)</th>
+					<th>@Html.DisplayNameFor(model => model.PaidDate)</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				@{
+					var index = 1;
+				}
+				@foreach (var payment in Model)
+				{
+					<tr>
+						<td>@index</td>
+						<td>@Html.DisplayFor(model => payment.Member.Name)</td>
+						<td>₹@Html.DisplayFor(model => payment.PaidAmount)</td>
+						<td>@Html.DisplayFor(model => payment.PaidDate)</td>
+						<td>
+							<a asp-action="Create" asp-route-id="@payment.Id">Edit</a>
+						</td>
+					</tr>
+					index += 1;
+				}
+			</tbody>
+		</table>
+	</div>
+</div>

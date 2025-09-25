@@ -1,0 +1,97 @@
+﻿@model LibraryManagement.Models.BorrowTransactions;
+@{
+	ViewData["Title"] = Model.Id == 0 ? "Create Transaction" : "Update Transaction";
+	var actionText = Model.Id == 0 ? "Create" : "Update";
+}
+
+<form asp-action="Create">
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<div class="row">
+		@if (TempData["ErrorMessage"]!=null)
+		{
+			<div class="col-md-12">
+				<div class="alert alert-warning">
+					@TempData["ErrorMessage"]
+				</div>
+			</div>
+		}
+
+		@if (TempData["isBookAvailable"] != null)
+		{
+			<div class="col-md-12">
+				<div class="alert alert-warning">
+					@TempData["isBookAvailable"]
+				</div>
+			</div>
+		}
+		<div class="col-md-4 mb-3">
+			<label>Member</label>
+			<select class="form-control" asp-for="MemberId" asp-items="ViewBag.MemberId">
+				<option selected disabled readonly> --Select Member--</option>
+			</select>
+			<span asp-validation-for="MemberId" class="text-danger"></span>
+			<input asp-for="Id" type="hidden"/>
+		</div>
+		<div class="col-md-4 mb-3">
+			<label>Book</label>
+			<select class="form-control" asp-for="BookId" asp-items="ViewBag.BookId">
+				<option selected disabled readonly> --Select Book--</option>
+			</select>
+			<span asp-validation-for="BookId" class="text-danger"></span>
+		</div>
+		<div class="col-md-4 mb-3">
+			<label>Borrow Date</label>
+			<input type="date" class="form-control" asp-for="BorrowDate" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+			<span asp-validation-for="BorrowDate" class="text-danger"></span>
+		</div>
+		<div class="col-md-4 mb-3">
+			<label>Due Date</label>
+			<input type="date" class="form-control" asp-for="DueDate" id="DueDate" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+			<span asp-validation-for="DueDate" class="text-danger" ></span>
+		</div>
+
+		@if (Model.Id > 0)
+		{
+			<div class="col-md-4 mb-3">
+				<label>Return Date</label>
+				<input type="date" class="form-control" asp-for="ReturnDate" id="ReturnDate" onchange="CalculateFine()" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+			</div>
+		}
+
+		@* @if (Model.FineAmount > 0) *@
+		@* { *@
+			<div class="col-md-4 mb-3">
+				<label>Fine Amount</label>
+				<input type="number" class="form-control" asp-for="FineAmount" disabled />
+			</div>
+		@* } *@
+		
+
+		<div class="col-md-12">
+			<button class="btn btn-primary" type="submit" value="Create">@actionText</button>
+		</div>
+	</div>
+</form>
+
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+
+	<script>
+		function CalculateFine(){
+			var dueDate = new Date(document.getElementById("DueDate").value);
+			var returnDate = new Date(document.getElementById("ReturnDate").value);
+
+			if(returnDate && dueDate && returnDate > dueDate){
+				var timeDiff = returnDate - dueDate;
+				var daysLate = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+				var fine = daysLate * 10;
+				document.getElementById("FineAmount").value = fine;
+			}else{
+				document.getElementById("FineAmount").value = 0;
+			}
+		}
+	</script>
+}

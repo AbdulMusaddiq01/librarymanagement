@@ -1,0 +1,44 @@
+﻿@model LibraryManagement.Models.Members;
+@{
+	ViewData["Title"] = Model.Id == 0 ? "Create Member" : "Update Member";
+	var actiontext = Model.Id == 0 ? "Create Member" : "Update Member";
+}
+
+<form asp-action="Create">
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<div class="row">
+		<div class="col-md-12">
+			<h2>@actiontext</h2>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-6 mb-3">
+			<label>Name</label>
+			<input asp-for="Name"  class="form-control" placeholder="Enter full name"/>
+			<span asp-validation-for="Name" class="text-danger"></span>
+		</div>
+		<div class="col-md-6 mb-3">
+			<label>Email</label>
+			<input asp-for="Email" class="form-control" placeholder="Enter email" />
+		</div>
+		<div class="col-md-6 mb-3">
+			<label>Membership Date</label>
+			<input asp-for="MembershipDate" class="form-control" type="date"/>
+			<span asp-validation-for="MembershipDate" class="text-danger"></span>
+		</div>
+
+		<div class="col-md-12">
+			<a asp-action="Index" class="btn btn-secondary">Close</a>
+
+			<button class="btn btn-primary mx-3" type="submit">@actiontext</button>
+		</div>
+	</div>
+</form>
+
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

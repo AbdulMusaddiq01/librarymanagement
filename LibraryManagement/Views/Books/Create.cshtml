@@ -1,0 +1,47 @@
+﻿@model LibraryManagement.Models.Books;
+
+@{
+	ViewData["Title"] = Model.Id == 0 ? "Create Book" : "Update Book";
+	var actionText = Model.Id == 0 ? "Create" : "Update";
+}
+
+<form asp-action="Create">
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<div class="row">
+		<div class="col-md-12 mb-3">
+			<h2>@actionText Book</h2>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-4 mb-3">
+			<label>Title</label>
+			<input asp-for="Title" class="form-control" />
+			<input asp-for="Id" class="form-control" type="hidden"/>
+			<span asp-validation-for="Title" class="text-danger"></span>
+		</div>
+		<div class="col-md-4 mb-3">
+			<label>Author</label>
+			<input asp-for="Author" class="form-control" />
+		</div>
+		<div class="col-md-4 mb-3">
+			<label>Category</label>
+			<input asp-for="Category" class="form-control" />
+		</div>
+		<div class="col-md-4 mb-3">
+			<label>Total Copies</label>
+			<input asp-for="TotalCopies" class="form-control" />
+			<span asp-validation-for="TotalCopies" class="text-danger"></span>
+		</div>
+		<div class="col-md-12">
+			<a asp-action="Index" class="btn btn-secondary">Close</a> 
+			<button type="submit" value="Create" class="btn btn-primary mx-3">Save</button>
+		</div>
+	</div>
+</form>
+
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
